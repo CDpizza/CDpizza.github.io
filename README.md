@@ -64,6 +64,61 @@ npm run build
 npm run preview
 ```
 
+## Docker Setup
+
+Build a production image and serve the app with Nginx.
+
+### Prerequisites
+
+- Docker (Docker Desktop or Engine)
+
+### Build the image
+
+```bash
+docker build -t ai-policy-hub:latest .
+```
+
+### Run the container (foreground)
+
+```bash
+docker run --rm -p 8080:80 ai-policy-hub:latest
+```
+
+Open: http://localhost:8080
+
+### Run detached (background)
+
+```bash
+docker run -d --name ai-policy-hub -p 8080:80 ai-policy-hub:latest
+```
+
+Follow logs and stop:
+
+```bash
+docker logs -f ai-policy-hub
+docker rm -f ai-policy-hub
+```
+
+### Troubleshooting
+
+- If you see 401 errors pulling base images, sign in to Docker Hub:
+  ```bash
+  docker login
+  ```
+- If port 8080 is in use, map a different port (e.g., 3000):
+  ```bash
+  docker run -d --name ai-policy-hub -p 3000:80 ai-policy-hub:latest
+  ```
+- Verify the container is serving:
+  ```bash
+  curl -I http://localhost:8080
+  ```
+
+### Deploying to a server
+
+- Build on the server or push the image to a registry and pull it.
+- Run behind a reverse proxy if desired and map container port 80 accordingly.
+
 ## Components
 
 ### Navbar
